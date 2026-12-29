@@ -3,14 +3,32 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const KB_JS = path.join(ROOT, 'scripts', 'kb.js');
 export const MINI = path.join(ROOT, 'test', 'fixtures', 'mini');
-export const SNAPSHOT = path.join(ROOT, 'test', 'fixtures', 'product-kb-snapshot');
 
 export function tmpDir(prefix = 'faq-test-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+}
+
+export function unpackSnapshot(registerCleanup) {
+  const source = path.join(ROOT, 'test', 'fixtures', 'product-kb-snapshot');
+  const dir = tmpDir('faq-snapshot-');
+  const cleanup = () => fs.rmSync(dir, { recursive: true, force: true });
+  for (const name of ['README-zh.md', 'README.md', 'keywords.draft.yml']) {
+    const archive = name + '.gz';
+    try {
+      const bytes = gunzipSync(fs.readFileSync(path.join(source, archive)));
+      fs.writeFileSync(path.join(dir, name), bytes);
+    } catch (cause) {
+      cleanup();
+      throw new Error(`Cannot unpack snapshot file ${archive}: ${cause.message}`, { cause });
+    }
+  }
+  registerCleanup(cleanup);
+  return dir;
 }
 
 /** Copy a fixture dir into a fresh git repo (optionally replacing LONGTEXT). Returns its path. */

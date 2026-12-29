@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Product FAQ answers cite facts from `kb.js`, and installed test snapshots are compressed.
 - SKILL.md: slimmed the `description` to its triggers and scope; the full topic list and
   extra Chinese trigger words moved to a new "When to use" body section.
 

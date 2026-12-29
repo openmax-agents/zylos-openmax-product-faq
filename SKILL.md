@@ -78,6 +78,11 @@ Chinese triggers besides those in the description: OpenMax 是什么, 怎么用,
    account / billing actions for the user.
 5. This skill is the official OpenMax product documentation. The org's own Workspace
    KnowledgeBase is accessed via the openmax skill's kb CLI.
+6. **Use KB output for product facts.** Cite product facts only from the output of
+   `kb.js ask`, `kb.js search`, or `kb.js cat`. Do not grep or read files in the
+   skill directory, including historical snapshots under `test/fixtures`, for
+   product facts. If a sync warning appears, check whether the content is current.
+   If you cannot confirm the current answer, follow rule 3 and say you are not certain.
 
 ## Quick start
 
