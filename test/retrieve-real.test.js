@@ -4,12 +4,14 @@
  * section its category label names) in the top 2,
  * both with the draft keywords.yml and without any keywords.yml (fallback).
  */
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { buildIndex } from '../scripts/lib/index-builder.js';
 import { retrieve } from '../scripts/lib/retrieve.js';
-import { SNAPSHOT } from './helpers.js';
+import { unpackSnapshot } from './helpers.js';
+
+const SNAPSHOT = unpackSnapshot(after);
 
 const within = (outer, inner) => outer.file === inner.file && outer.start <= inner.start && inner.end <= outer.end;
 

@@ -1,4 +1,10 @@
 Snapshot of openmaxai/openmax-product-kb README-zh.md / README.md at commit 301621d
 (2026-10-22), used offline by test/retrieve-real.test.js. keywords.draft.yml is the first
-draft of the content repo's keywords.yml (OPENM-948). Refresh when the content structure
-changes; tests only assume the Q&A references resolve.
+draft of the content repo's keywords.yml (OPENM-948).
+This historical snapshot is for retrieval tests only. Use the product KB for current
+product facts. Refresh when the content structure changes. The tests expect the Q&A
+references to resolve.
+
+To refresh, update this provenance note and place the three replacement text files
+in this directory. From this directory, run:
+  gzip -n -f README-zh.md README.md keywords.draft.yml
